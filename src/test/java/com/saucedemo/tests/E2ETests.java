@@ -11,12 +11,11 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-@Listeners(TestListener1.TestListener.class)
+@Listeners(TestListener1.class)
 public class E2ETests extends BaseTest {
 
     @BeforeMethod
     public void login() {
-        // Login using a valid default credential (standard_user)
         pages.LoginPage lp = new pages.LoginPage(driver);
         lp.login("standard_user", "secret_sauce");
     }
@@ -26,7 +25,6 @@ public class E2ETests extends BaseTest {
         HomePage home = new HomePage(driver);
         home.sortLowToHigh();
         home.getProductNames().forEach(System.out::println);
-        // Optional: verify sorting by collecting prices and asserting order
     }
 
     @Test(priority = 2, dependsOnMethods = "productFiltering_printNames")

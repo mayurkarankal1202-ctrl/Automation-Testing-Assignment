@@ -2,45 +2,46 @@ package com.saucedemo.base;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.saucedemo.report.report.ExtentManager;
-import org.openqa.selenium.WebDriver;
-import org.testng.annotations.BeforeSuite;
-import com.aventstack.extentreports.ExtentReports;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.testng.annotations.*;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
 
-import java.time.Duration;
+import java.util.concurrent.TimeUnit;
 
-    public class BaseTest {
-        protected WebDriver driver;
-        protected static ExtentReports extent;
+public class BaseTest {
+    protected WebDriver driver;
+    protected static ExtentReports extent; // Made static & class-level
 
-        @BeforeSuite
-        public void beforeSuite() {
-            extent = ExtentManager.getExtent();
-        }
+    @BeforeSuite
+    public void beforeSuite() {
+        extent = ExtentManager.getExtent();
+    }
 
-        @BeforeMethod
-        public void setup() {
-            WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.manage().window().maximize();
-            driver.get("https://www.saucedemo.com/v1/");
-        }
+    @BeforeMethod
+    public void setup() {
+        WebDriverManager.chromedriver().setup();
+        System.setProperty("Webdriver.chrome.driver", "C:\\Users\\Admin\\Downloads\\Chrome_Driver\\chrome-win64\\chromedriver.exe");
+        driver = new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
-        @AfterMethod
-        public void tearDown() {
-            if (driver != null) driver.quit();
-        }
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/v1/");
+    }
 
-        @AfterSuite
-        public void afterSuite() {
-            if (extent != null) {
-                extent.flush();
-            }
+    @AfterMethod
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
         }
     }
 
+//        @AfterSuite
+//        public void afterSuite() {
+//            if (extent != null) {
+//                extent.flush();
+//            }
 
+    }
